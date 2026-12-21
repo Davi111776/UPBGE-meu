@@ -1,0 +1,37 @@
+name: Compilar UPBGE (Windows)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar bibliotecas do Blender 3.6
+        shell: pwsh
+        run: |
+          git lfs install
+          git clone --depth 1 --branch blender-v3.6-release https://projects.blender.org/blender/lib-windows_x64.git "$env:RUNNER_TEMP\lib"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Remove-Item -Recurse -Force "$env:RUNNER_TEMP\lib\.git"
+
+      - name: Configurar
+        shell: pwsh
+        run: |
+          cmake -S . -B "$env:RUNNER_TEMP\build" -G "Visual Studio 17 2022" -A x64 `
+            -DLIBDIR="$env:RUNNER_TEMP/lib" `
+            -DWITH_INTERNATIONAL=OFF
+
+      - name: Compilar
+        shell: pwsh
+        run: cmake --build "$env:RUNNER_TEMP\build" --config Release --target INSTALL --parallel 4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upbge-windows
+          path: ${{ runner.temp }}/build/bin/Release/
+          if-no-files-found: error
+          retention-days: 3

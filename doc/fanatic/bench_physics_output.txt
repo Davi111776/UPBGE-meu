@@ -1,0 +1,8 @@
+jolt      512 corpos | queda 0.182 ms | pilha 0.001 ms | repouso 0.001 ms | ativos 6s=0 fim=0 | atravessaram=0
+jolt     1728 corpos | queda 3.588 ms | pilha 6.509 ms | repouso 5.747 ms | ativos 6s=1698 fim=1673 | atravessaram=0
+jolt    pilha de 10 caixas, 15 s: deriva lateral max 0.027 m, topo em y=9.49 (esperado 9.50)
+jolt     20 cordas x 16 seg ( 320 corpos) | balanço 0.278 ms | calmo 0.247 ms | maior alongamento 3%
+bullet    512 corpos | queda 2.173 ms | pilha 2.522 ms | repouso 2.858 ms | ativos 6s=508 fim=505 | atravessaram=0
+bullet   1728 corpos | queda 10.748 ms | pilha 13.273 ms | repouso 12.593 ms | ativos 6s=1714 fim=1708 | atravessaram=0
+bullet  pilha de 10 caixas, 15 s: deriva lateral max 1.911 m, topo em y=9.38 (esperado 9.50)
+bullet   20 cordas x 16 seg ( 320 corpos) | balanço 0.373 ms | calmo 0.303 ms | maior alongamento 1%
